@@ -1,0 +1,13 @@
+CREATE TABLE IF NOT EXISTS `user` (
+  id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  username VARCHAR(128) NOT NULL,
+  nickname VARCHAR(128) NOT NULL DEFAULT '',
+  email VARCHAR(254) NOT NULL,
+  phone VARCHAR(32) NOT NULL,
+  avatar VARCHAR(512) NOT NULL DEFAULT '',
+  status INT NOT NULL DEFAULT 0,
+  created_at BIGINT NOT NULL,
+  updated_at BIGINT NOT NULL,
+  UNIQUE KEY uk_user_email (email),
+  UNIQUE KEY uk_user_phone (phone)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
